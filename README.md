@@ -8,6 +8,7 @@ Full-stack authentication application built with **NestJS + MongoDB + JWT (`Http
 - **Frontend**: [frontend/README.md](./frontend/README.md) — Feature-based React SPA with React Router route guards, `AuthContext` session restoration via `/auth/me`, React Hook Form + Zod validation, and top-level `ErrorBoundary`.
 - **API Docs**: [docs/API.md](./docs/API.md) and OpenAPI 3.0 spec [docs/openapi.yaml](./docs/openapi.yaml).
 - **CI Workflows**: [backend-ci.yml](./.github/workflows/backend-ci.yml) and [frontend-ci.yml](./.github/workflows/frontend-ci.yml).
+- **AI Notes**: [AI.md](./AI.md) — Summary of AI-assisted work, effective prompts, and rework.
 
 ## Quick Start
 
