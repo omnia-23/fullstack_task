@@ -1,13 +1,22 @@
+import { type ReactNode, Suspense, lazy } from 'react'
 import { createBrowserRouter, Navigate, Outlet } from 'react-router-dom'
 import {
+  AuthSessionLoader,
   ProtectedRoute,
   PublicOnlyRoute,
 } from '../features/auth/components/RouteGuards'
-import SigninPage from '../features/auth/pages/SigninPage'
-import SignupPage from '../features/auth/pages/SignupPage'
-import DashboardPage from '../features/dashboard/pages/DashboardPage'
-import NotFoundPage from './NotFoundPage'
 import RouteErrorPage from './RouteErrorPage'
+
+const SigninPage = lazy(() => import('../features/auth/pages/SigninPage'))
+const SignupPage = lazy(() => import('../features/auth/pages/SignupPage'))
+const DashboardPage = lazy(
+  () => import('../features/dashboard/pages/DashboardPage'),
+)
+const NotFoundPage = lazy(() => import('./NotFoundPage'))
+
+function withRouteSuspense(element: ReactNode) {
+  return <Suspense fallback={<AuthSessionLoader />}>{element}</Suspense>
+}
 
 export const router = createBrowserRouter([
   {
@@ -23,11 +32,11 @@ export const router = createBrowserRouter([
         children: [
           {
             path: '/signin',
-            element: <SigninPage />,
+            element: withRouteSuspense(<SigninPage />),
           },
           {
             path: '/signup',
-            element: <SignupPage />,
+            element: withRouteSuspense(<SignupPage />),
           },
         ],
       },
@@ -36,13 +45,13 @@ export const router = createBrowserRouter([
         children: [
           {
             path: '/dashboard',
-            element: <DashboardPage />,
+            element: withRouteSuspense(<DashboardPage />),
           },
         ],
       },
       {
         path: '*',
-        element: <NotFoundPage />,
+        element: withRouteSuspense(<NotFoundPage />),
       },
     ],
   },

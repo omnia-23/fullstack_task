@@ -87,7 +87,7 @@ function DashboardPage() {
             </div>
 
             <h1 className="mt-4 text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
-              Welcome to the application
+              Welcome to the application.
             </h1>
             <p className="mt-2 text-sm text-slate-600 sm:text-base">
               You are signed in as{' '}

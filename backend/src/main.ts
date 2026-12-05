@@ -18,6 +18,11 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   const requestLogger = new Logger('HTTP');
 
+  const httpInstance = app.getHttpAdapter().getInstance() as {
+    disable?: (setting: string) => void;
+  };
+  httpInstance.disable?.('x-powered-by');
+
   app.use(cookieParser());
   app.enableCors({
     origin: getCorsOrigins(),
@@ -28,6 +33,12 @@ async function bootstrap() {
     const requestId = randomUUID();
     const startedAt = Date.now();
     response.setHeader('X-Request-Id', requestId);
+    response.setHeader('X-Content-Type-Options', 'nosniff');
+    response.setHeader('X-Frame-Options', 'DENY');
+    response.setHeader('Referrer-Policy', 'no-referrer');
+    if (request.path.startsWith('/api/v1/auth')) {
+      response.setHeader('Cache-Control', 'no-store');
+    }
 
     response.on('finish', () => {
       const entry = JSON.stringify({

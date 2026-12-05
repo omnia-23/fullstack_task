@@ -13,7 +13,7 @@ OpenAPI 3.0 specification: [openapi.yaml](./openapi.yaml)
   - Browser clients must send requests with credentials enabled (`withCredentials: true` in Axios / `credentials: 'include'` in `fetch`).
   - Non-browser API clients may also pass `Authorization: Bearer <token>`.
 - **CORS**: Configured for `CORS_ORIGIN` (defaults to `http://localhost:5173`) with `credentials: true`.
-- **Request tracing**: Every response includes an `X-Request-Id` header. Error responses include `requestId` for log correlation.
+- **Request tracing**: Every response includes an `X-Request-Id` header. Error bodies contain only `status` and `message`; the request ID is available in the header and server logs.
 - **Validation**: NestJS `ValidationPipe` runs globally with `whitelist: true`, `forbidNonWhitelisted: true`, and `transform: true`. Extra fields (such as `confirmPassword`) are rejected with `400 Bad Request`.
 
 ---
