@@ -1,32 +1,34 @@
-# React + TypeScript + Vite
+# Frontend — React Authentication App
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+React + TypeScript + Vite application using Tailwind CSS, React Router DOM, Axios (`withCredentials: true`), React Hook Form, Zod, and Lucide React.
 
-Currently, two official plugins are available:
+## Setup
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+cd frontend
+npm install
+cp .env.example .env
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+`VITE_API_BASE_URL` defaults to `http://localhost:8000/api/v1` (matching `backend/.env` `PORT=8000`).
+
+## Commands
+
+| Command | Purpose |
+|---|---|
+| `npm run dev` | Start Vite dev server (`http://localhost:5173`) |
+| `npm run typecheck` | Run strict TypeScript check (`tsc -p tsconfig.app.json --noEmit`) |
+| `npm run lint` | Run `oxlint` across `src/` and `tests/` |
+| `npm test` | Run frontend unit tests (`tests/*.test.ts`) |
+| `npm run build` | Run `tsc -b` and build production bundle into `dist/` |
+| `npm run preview` | Preview the production build locally |
+| `npm run ci` | Run `typecheck`, `lint`, `test`, and `build` |
+
+## Key Structure
+
+- `src/app/` — Root `App.tsx`, `router.tsx`, `NotFoundPage.tsx`, `RouteErrorPage.tsx`
+- `src/features/auth/` — `AuthContext`, `RouteGuards`, `SigninPage`, `SignupPage`, `authService`, `auth.schema.ts`
+- `src/features/dashboard/` — Protected `DashboardPage`
+- `src/components/` — Reusable UI primitives (`Button`, `Input`, `Alert`, `Loader`) and `ErrorBoundary`
+- `src/lib/` — Configured Axios client (`axios.ts`), user-facing error mapper (`error-handling.ts`), and logger (`logger.ts`)
+- `tests/` — Unit tests for Zod schemas and error mapping

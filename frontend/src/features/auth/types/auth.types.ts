@@ -35,12 +35,6 @@ export interface LogoutResponse {
 }
 
 export interface ApiErrorResponse {
-  statusCode: number
+  status: number
   message: string | string[]
-  error: string
-  timestamp: string
-  requestId?: string
-  code?: string
-  requiresLogin?: boolean
-  status?: number
 }

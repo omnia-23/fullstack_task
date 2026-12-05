@@ -58,7 +58,7 @@ export class HttpExceptionFilter implements ExceptionFilter {
 
   catch(exception: unknown, host: ArgumentsHost): void {
     const response = host.switchToHttp().getResponse<Response>();
-    const statusCode =
+    const status =
       exception instanceof HttpException
         ? exception.getStatus()
         : HttpStatus.INTERNAL_SERVER_ERROR;
@@ -66,7 +66,7 @@ export class HttpExceptionFilter implements ExceptionFilter {
       exception instanceof HttpException ? getExceptionBody(exception) : {};
     const requestId = getRequestId(response);
 
-    if (statusCode >= HttpStatus.INTERNAL_SERVER_ERROR) {
+    if (status >= HttpStatus.INTERNAL_SERVER_ERROR) {
       const logMessage = JSON.stringify({ event: 'http_exception', requestId });
       this.logger.error(
         logMessage,
@@ -77,41 +77,15 @@ export class HttpExceptionFilter implements ExceptionFilter {
         JSON.stringify({
           event: 'http_client_exception',
           requestId,
-          statusCode,
+          status,
           code: typeof body.code === 'string' ? body.code : undefined,
         }),
       );
     }
 
-    const error =
-      statusCode >= HttpStatus.INTERNAL_SERVER_ERROR
-        ? 'Internal Server Error'
-        : typeof body.error === 'string'
-          ? body.error
-          : (HttpStatus[statusCode] ?? 'Request Error');
-    const payload: Record<string, unknown> = {
-      statusCode,
-      message: getMessage(statusCode, exception, body),
-      error,
-      timestamp: new Date().toISOString(),
-    };
-
-    if (requestId) {
-      payload.requestId = requestId;
-    }
-
-    if (typeof body.code === 'string' && /^[A-Z0-9_]{1,64}$/.test(body.code)) {
-      payload.code = body.code;
-    }
-
-    if (typeof body.requiresLogin === 'boolean') {
-      payload.requiresLogin = body.requiresLogin;
-    }
-
-    if (typeof body.status === 'number') {
-      payload.status = body.status;
-    }
-
-    response.status(statusCode).json(payload);
+    response.status(status).json({
+      status,
+      message: getMessage(status, exception, body),
+    });
   }
 }

@@ -3,7 +3,7 @@ import { ConfigService } from '@nestjs/config';
 import { Test, TestingModule } from '@nestjs/testing';
 import type { Request } from 'express';
 import { UsersService } from '../../users/users.service';
-import { UserProfile } from '../../users/types/user-profile';
+import type { UserProfile } from '../../common/interfaces/user-profile.interface';
 import { JwtPayload } from '../auth.types';
 import {
   ACCESS_TOKEN_COOKIE_NAME,
@@ -44,7 +44,11 @@ describe('JwtStrategy', () => {
     usersService.findById.mockResolvedValue(profile);
 
     await expect(
-      strategy.validate({ sub: profile.id } satisfies JwtPayload),
+      strategy.validate({
+        sub: profile.id,
+        email: profile.email,
+        type: 'access',
+      } satisfies JwtPayload),
     ).resolves.toEqual(profile);
     expect(usersService.findById).toHaveBeenCalledWith(profile.id);
   });
@@ -53,7 +57,11 @@ describe('JwtStrategy', () => {
     usersService.findById.mockResolvedValue(null);
 
     await expect(
-      strategy.validate({ sub: profile.id }),
+      strategy.validate({
+        sub: profile.id,
+        email: profile.email,
+        type: 'access',
+      }),
     ).rejects.toBeInstanceOf(UnauthorizedException);
   });
 

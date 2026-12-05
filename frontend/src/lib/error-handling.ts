@@ -15,6 +15,14 @@ function getErrorCode(data: unknown): string | undefined {
   return undefined
 }
 
+function getErrorMessage(data: unknown): string | undefined {
+  if (typeof data !== 'object' || data === null || !('message' in data)) {
+    return undefined
+  }
+
+  return typeof data.message === 'string' ? data.message : undefined
+}
+
 function getSafeValidationMessage(data: unknown): string | undefined {
   if (typeof data !== 'object' || data === null || !('message' in data)) {
     return undefined
@@ -57,6 +65,7 @@ export function getUserFacingError(
 
   const { status, data } = error.response
   const code = getErrorCode(data)
+  const serverMessage = getErrorMessage(data)
 
   switch (status) {
     case 400:
@@ -68,10 +77,16 @@ export function getUserFacingError(
       if (context === 'signin') {
         return 'Invalid email or password. Please try again.'
       }
-      if (code === 'ACCESS_TOKEN_EXPIRED') {
+      if (
+        code === 'ACCESS_TOKEN_EXPIRED' ||
+        serverMessage === 'Access token expired'
+      ) {
         return 'Your session has expired. Please sign in again.'
       }
-      if (code === 'INVALID_ACCESS_TOKEN') {
+      if (
+        code === 'INVALID_ACCESS_TOKEN' ||
+        serverMessage === 'Invalid access token'
+      ) {
         return 'Your session is invalid. Please sign in again.'
       }
       return context === 'session'

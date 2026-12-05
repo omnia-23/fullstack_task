@@ -2,7 +2,15 @@ import axios from 'axios'
 
 type LogMetadata = Record<string, string | number | boolean | undefined>
 
-function getRequestId(data: unknown): string | undefined {
+function getRequestId(
+  data: unknown,
+  headers?: Record<string, unknown>,
+): string | undefined {
+  const headerId = headers?.['x-request-id']
+  if (typeof headerId === 'string' && headerId.length > 0) {
+    return headerId
+  }
+
   if (
     typeof data === 'object' &&
     data !== null &&
@@ -53,7 +61,10 @@ export function logError(context: string, error: unknown): void {
     metadata.path = getSanitizedPath(error.config?.url)
     metadata.status = error.response?.status
     metadata.code = error.code
-    metadata.requestId = getRequestId(error.response?.data)
+    metadata.requestId = getRequestId(
+      error.response?.data,
+      error.response?.headers as Record<string, unknown> | undefined,
+    )
   } else if (error instanceof Error) {
     metadata.errorName = error.name
   } else {

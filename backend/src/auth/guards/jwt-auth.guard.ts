@@ -36,32 +36,17 @@ export class JwtAuthGuard extends AuthGuard('jwt') {
   ): TUser {
     if (info instanceof TokenExpiredError) {
       this.logAuthFailure(context, 'ACCESS_TOKEN_EXPIRED');
-      throw new UnauthorizedException({
-        status: 401,
-        message: 'Access token expired',
-        code: 'ACCESS_TOKEN_EXPIRED',
-        requiresLogin: false,
-      });
+      throw new UnauthorizedException('Access token expired');
     }
 
     if (info instanceof JsonWebTokenError) {
       this.logAuthFailure(context, 'INVALID_ACCESS_TOKEN');
-      throw new UnauthorizedException({
-        status: 401,
-        message: 'Invalid access token',
-        code: 'INVALID_ACCESS_TOKEN',
-        requiresLogin: false,
-      });
+      throw new UnauthorizedException('Invalid access token');
     }
 
     if (err || !user) {
       this.logAuthFailure(context, 'UNAUTHORIZED');
-      throw new UnauthorizedException({
-        status: 401,
-        message: 'Unauthorized',
-        code: 'UNAUTHORIZED',
-        requiresLogin: false,
-      });
+      throw new UnauthorizedException('Unauthorized');
     }
 
     return user;
